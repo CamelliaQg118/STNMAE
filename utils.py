@@ -52,7 +52,6 @@ def load_data(dataset, file_fold):
         adata.obs['y'] = adata.obs["array_col"]
         adata.layers['count'] = adata.X.toarray()
         adata = adata_hvg(adata)
-        sc.pp.scale(adata)
         adata_X = PCA(n_components=200, random_state=42).fit_transform(adata.X)
         adata.obsm['X_pca'] = adata_X
     elif dataset == 'ISH':
@@ -62,7 +61,6 @@ def load_data(dataset, file_fold):
         adata.obs['y'] = adata.obs["Y"]
         adata.layers['count'] = adata.X
         adata = adata_hvg(adata)
-        sc.pp.scale(adata)
         adata_X = PCA(n_components=200, random_state=42).fit_transform(adata.X)
         adata.obsm['X_pca'] = adata_X
     else:
